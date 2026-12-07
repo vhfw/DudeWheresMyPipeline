@@ -1,0 +1,6 @@
+node_modules/
+vendor/
+*.zip
+*.crx
+*.pem
+.DS_Store
