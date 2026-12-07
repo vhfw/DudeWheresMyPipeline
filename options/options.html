@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dude, Where's My Pipeline? — Options</title>
+    <style>
+      body { font: 13px/1.5 "Segoe UI", system-ui, sans-serif; margin: 16px; min-width: 360px; }
+      label { display: block; margin: 10px 0 2px; font-weight: 600; }
+      input[type="number"], select { width: 100%; box-sizing: border-box; padding: 4px 6px; }
+      .hint { color: #605e5c; font-size: 12px; margin-left: 22px; }
+      .row { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+      .row label { margin: 0; font-weight: normal; }
+      button { margin-top: 14px; padding: 5px 14px; }
+      #status { margin-left: 8px; color: #107c10; }
+    </style>
+  </head>
+  <body>
+    <label for="pollSeconds">Refresh interval while pipelines are active (seconds)</label>
+    <input id="pollSeconds" type="number" min="5" step="1" />
+
+    <label for="idlePollSeconds">Refresh interval when everything has finished (seconds)</label>
+    <input id="idlePollSeconds" type="number" min="10" step="1" />
+
+    <label for="placement">Where to show the pipeline list</label>
+    <select id="placement">
+      <option value="auto">Top of the PR Overview tab (floating if the layout isn't recognized)</option>
+      <option value="floating">Floating card on every PR tab</option>
+    </select>
+
+    <div class="row">
+      <input id="discoverDownstream" type="checkbox" />
+      <label for="discoverDownstream">Discover downstream pipelines automatically</label>
+    </div>
+    <div class="hint">
+      Reads CI and pipeline-completion triggers from the YAML pipelines in the PR's repo (cached; re-read only
+      when its default branch changes), shows what runs for the PR and after merge, and follows the actual runs.
+    </div>
+
+    <div class="row">
+      <input id="crossRepo" type="checkbox" />
+      <label for="crossRepo">Also find pipelines in other repos that run after merge</label>
+    </div>
+    <div class="hint">
+      Uses Azure DevOps Code Search with your browser sign-in (cached for a day). Finds pipelines that trigger
+      on your post-merge pipelines, on repos they commit to, or that use their artifacts.
+    </div>
+
+    <div class="row">
+      <input id="showStages" type="checkbox" />
+      <label for="showStages">Show stages for each run</label>
+    </div>
+
+    <button id="save">Save</button><span id="status"></span>
+
+    <script src="options.js"></script>
+  </body>
+</html>

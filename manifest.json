@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Dude, Where's My Pipeline?",
+  "short_name": "DWMP",
+  "version": "0.6.0",
+  "description": "Shows every pipeline for an Azure DevOps pull request, its live status, and what runs next.",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://dev.azure.com/*",
+        "https://*.visualstudio.com/*"
+      ],
+      "js": [
+        "node_modules/js-yaml/dist/js-yaml.min.js",
+        "src/lib/prContext.js",
+        "src/lib/triggerGraph.js",
+        "src/lib/statusModel.js",
+        "src/lib/adoClient.js",
+        "src/lib/graphService.js",
+        "src/lib/crossRepo.js",
+        "src/lib/collector.js",
+        "src/ui/panel.js",
+        "src/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": false
+  }
+}
