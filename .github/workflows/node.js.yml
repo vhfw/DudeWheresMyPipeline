@@ -37,4 +37,11 @@ jobs:
           ${{ github.workspace }}/options/
           ${{ github.workspace }}/node_modules/js-yaml/dist/js-yaml.min.js
         overwrite: true
+
+    - name: Create or Update Github Release
+      run: |
+        gh release create "v${{ steps.version.outputs.version }}" "$RUNNER_TEMP/DudeWheresMyPipeline-${{ steps.version.outputs.version }}.zip" \
+          --title "v${{ steps.version.outputs.version }}" \
+          --notes "Release ${{ steps.version.outputs.version }}"
+          
   
