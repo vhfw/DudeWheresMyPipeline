@@ -27,17 +27,21 @@ jobs:
         v=$(jq -r .version "$GITHUB_WORKSPACE/manifest.json")
         echo "version=$v" >> "$GITHUB_OUTPUT"
 
+    - name: Zip extension
+      run: |
+        zip -r "$RUNNER_TEMP/DudeWheresMyPipeline-${{ steps.version.outputs.version }}.zip" \
+          "$GITHUB_WORKSPACE/manifest.json" \
+          "$GITHUB_WORKSPACE/src/" \
+          "$GITHUB_WORKSPACE/options/" \
+          "$GITHUB_WORKSPACE/node_modules/js-yaml/dist/js-yaml.min.js"
+
     - name: Package extension
       id: upload
       uses: actions/upload-artifact@v7
       with:
-        name: DudeWheresMyPipeline-${{ steps.version.outputs.version }}
-        path: |
-          ${{ github.workspace }}/manifest.json
-          ${{ github.workspace }}/src/
-          ${{ github.workspace }}/options/
-          ${{ github.workspace }}/node_modules/js-yaml/dist/js-yaml.min.js
+        path: "$RUNNER_TEMP/DudeWheresMyPipeline-${{ steps.version.outputs.version }}.zip"
         overwrite: true
+        archive: false
 
     - name: Create or Update Github Release
       run: |
