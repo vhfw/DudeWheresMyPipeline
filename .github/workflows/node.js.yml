@@ -6,25 +6,35 @@ name: Node.js CI
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
 
 jobs:
-  build:
-
+  package:
     runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        node-version: [18.x, 20.x, 22.x]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
-
     steps:
-    - uses: actions/checkout@v4
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v4
+    - uses: actions/checkout@v7
+    
+    - uses: actions/setup-node@v7
       with:
-        node-version: ${{ matrix.node-version }}
+        node-version: 22.x
         cache: 'npm'
     - run: npm ci
-    - run: npm run build --if-present
+    
+    - name: Read and check version
+      id: version
+      run: |
+        v=$(jq -r .version "$GITHUB_WORKSPACE/manifest.json")
+        echo "version=$v" >> "$GITHUB_OUTPUT"
+
+    - name: Package extension
+      id: upload
+      uses: actions/upload-artifact@v7
+      with:
+        name: DudeWheresMyPipeline-${{ steps.version.outputs.version }}
+        path: |
+          ${{ github.workspace }}/manifest.json
+          ${{ github.workspace }}/src/
+          ${{ github.workspace }}/options/
+          ${{ github.workspace }}/node_modules/js-yaml/dist/js-yaml.min.js
+        overwrite: true
+  
