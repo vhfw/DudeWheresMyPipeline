@@ -10,6 +10,8 @@ on:
 jobs:
   package:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -28,18 +30,15 @@ jobs:
         echo "version=$v" >> "$GITHUB_OUTPUT"
 
     - name: Zip extension
+      working-directory: ${{ github.workspace }}
       run: |
-        zip -r "$RUNNER_TEMP/DudeWheresMyPipeline-${{ steps.version.outputs.version }}.zip" \
-          "$GITHUB_WORKSPACE/manifest.json" \
-          "$GITHUB_WORKSPACE/src/" \
-          "$GITHUB_WORKSPACE/options/" \
-          "$GITHUB_WORKSPACE/node_modules/js-yaml/dist/js-yaml.min.js"
+        zip -r "$RUNNER_TEMP/DudeWheresMyPipeline-${{ steps.version.outputs.version }}.zip" manifest.json src options node_modules/js-yaml/dist/js-yaml.min.js
 
     - name: Package extension
       id: upload
       uses: actions/upload-artifact@v7
       with:
-        path: "$RUNNER_TEMP/DudeWheresMyPipeline-${{ steps.version.outputs.version }}.zip"
+        path: "${{ runner.temp }}/DudeWheresMyPipeline-${{ steps.version.outputs.version }}.zip"
         overwrite: true
         archive: false
 
